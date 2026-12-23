@@ -1,0 +1,12 @@
+# Pick one cloud: AWS, Azure or Google Cloud. The three plans in stage-2/lesson-2-1/demo/plans show the commands.
+cloud: ____
+cluster: ____
+create: ____
+node_pools:
+  # Regular machines for the app. They can't be taken back.
+  - {name: web, gpu: false, spot: false, min: ____, max: ____}
+  # One GPU for a training job. The job saves its work every 10 minutes.
+  - {name: gpu, gpu: true, spot: true, work_is_saved: true, min: ____, max: ____}
+teardown:
+  - ____
+turn_off_by: ____

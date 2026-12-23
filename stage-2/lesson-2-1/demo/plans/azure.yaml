@@ -1,0 +1,12 @@
+cloud: Azure
+service: AKS
+cluster: pet-ai
+create: az aks create --resource-group pet-ai-group --name pet-ai --node-count 2
+practice_run: none built in. Read the command twice, and use this course's dry run
+node_pools:
+  - {name: web, gpu: false, spot: false, min: 2, max: 4}
+  - {name: gpu, gpu: true, spot: true, work_is_saved: true, min: 0, max: 1}
+teardown:
+  - az aks delete --resource-group pet-ai-group --name pet-ai
+  - az group delete --name pet-ai-group
+turn_off_by: the end of the lab, with an alarm on my phone

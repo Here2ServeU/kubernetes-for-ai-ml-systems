@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-ai-api
+spec:
+  # Gap 3: take the number of Pods from the values file.
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-ai-api
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-ai-api
+    spec:
+      containers:
+        - name: ai-api
+          # Gap 4: take the tag from the values file too. It sits under image.
+          image: "{{ .Values.image.name }}:{{ .Values.image.tag }}"
+          ports:
+            - containerPort: 5000
+          env:
+            - name: MODEL
+              # Gap 5: which model? Take it from the values file.
+              value: {{ .Values.model | quote }}
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 5000

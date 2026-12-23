@@ -1,0 +1,4 @@
+replicas: 3
+image: ai-api:0.9
+model: pet-large
+load_seconds: 3

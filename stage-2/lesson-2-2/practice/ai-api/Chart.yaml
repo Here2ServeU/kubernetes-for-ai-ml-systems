@@ -1,0 +1,6 @@
+apiVersion: v2
+name: ai-api
+description: The pet AI service, packed once
+# Gap 1: the chart's version, with three numbers. Start at 0.1.0. Raise it each time you change the chart.
+version: ____
+appVersion: "1.0"

@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-api
+spec:
+  selector:
+    # Gap 3: which Pods should the front desk send visitors to?
+    app: ____
+  ports:
+    - port: 80
+      # Gap 4: which port does the container listen on? Look in deployment.yaml.
+      targetPort: ____

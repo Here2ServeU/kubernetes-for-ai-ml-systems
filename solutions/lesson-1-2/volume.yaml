@@ -1,0 +1,16 @@
+# The storage room. It belongs to the building, not to any one Pod.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: model-files
+spec:
+  capacity:
+    # Gap 1: how big is the room? Make it 5Gi.
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: models
+  hostPath:
+    path: /var/t2s-models
+    type: DirectoryOrCreate

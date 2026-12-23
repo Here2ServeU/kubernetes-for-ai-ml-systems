@@ -1,0 +1,48 @@
+# The same ai-api as in Lesson 1.1, now with health checks and a safe way to update.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ai-api
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      # Gap 1: how many working Pods may go missing during an update? None.
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: ai-api
+    spec:
+      containers:
+        - name: ai-api
+          image: ai-api:1.0
+          ports:
+            - containerPort: 5000
+          env:
+            - name: MODEL
+              value: pet-small
+          resources:
+            requests:
+              # The autoscaler compares real use with this number. 100m is a tenth of one CPU.
+              cpu: 100m
+              memory: 64Mi
+          # Is it stuck? If this keeps failing, Kubernetes restarts the container.
+          livenessProbe:
+            httpGet:
+              # Gap 2: which page says the app is alive? Look at the top of app/server.py.
+              path: /healthz
+              port: 5000
+            periodSeconds: 5
+          # Can it take visitors? If this fails, the Pod gets no traffic. It isn't restarted.
+          readinessProbe:
+            httpGet:
+              # Gap 3: which page says the model has loaded?
+              path: /readyz
+              port: 5000
+            periodSeconds: 2

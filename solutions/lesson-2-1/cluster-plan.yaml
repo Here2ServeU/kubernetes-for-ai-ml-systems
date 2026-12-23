@@ -1,0 +1,12 @@
+# Pick one cloud: AWS, Azure or Google Cloud. The three plans in stage-2/lesson-2-1/demo/plans show the commands.
+cloud: AWS
+cluster: shelter-ai
+create: eksctl create cluster --name shelter-ai --region us-east-1 --nodes 2
+node_pools:
+  # Regular machines for the app. They can't be taken back.
+  - {name: web, gpu: false, spot: false, min: 2, max: 4}
+  # One GPU for a training job. The job saves its work every 10 minutes.
+  - {name: gpu, gpu: true, spot: true, work_is_saved: true, min: 0, max: 1}
+teardown:
+  - eksctl delete cluster --name shelter-ai --region us-east-1 --wait
+turn_off_by: 5 pm today, with an alarm on my phone

@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-api
+spec:
+  # Gap 1: how many Pods do you want? Two or more, so one can fail.
+  replicas: ____
+  selector:
+    matchLabels:
+      app: ai-api
+  template:
+    metadata:
+      labels:
+        # Gap 2: the Pods need the same label the selector looks for.
+        app: ____
+    spec:
+      containers:
+        - name: ai-api
+          image: ai-api:1.0
+          ports:
+            - containerPort: 5000

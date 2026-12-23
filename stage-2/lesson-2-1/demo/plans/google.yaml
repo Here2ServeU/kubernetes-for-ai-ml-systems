@@ -1,0 +1,11 @@
+cloud: Google Cloud
+service: GKE
+cluster: pet-ai
+create: gcloud container clusters create pet-ai --zone us-central1-a --num-nodes 2
+practice_run: none built in. Read the command twice, and use this course's dry run
+node_pools:
+  - {name: web, gpu: false, spot: false, min: 2, max: 4}
+  - {name: gpu, gpu: true, spot: true, work_is_saved: true, min: 0, max: 1}
+teardown:
+  - gcloud container clusters delete pet-ai --zone us-central1-a
+turn_off_by: the end of the lab, with an alarm on my phone

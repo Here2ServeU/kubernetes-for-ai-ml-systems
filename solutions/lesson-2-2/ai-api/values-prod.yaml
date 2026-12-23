@@ -1,0 +1,3 @@
+# Gap 2: production needs at least 3 Pods.
+replicas: 3
+model: pet-large

@@ -1,0 +1,14 @@
+# The request for storage. A Pod asks for the claim, and the claim finds the room.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: model-files
+spec:
+  # Gap 2: the class must match the volume's class exactly.
+  storageClassName: ____
+  accessModes:
+    # Gap 3: the mode must match the volume's mode.
+    - ____
+  resources:
+    requests:
+      storage: 5Gi

@@ -1,0 +1,11 @@
+cloud: AWS
+service: EKS
+cluster: pet-ai
+create: eksctl create cluster --name pet-ai --region us-east-1 --nodes 2
+practice_run: eksctl create cluster --name pet-ai --region us-east-1 --nodes 2 --dry-run
+node_pools:
+  - {name: web, gpu: false, spot: false, min: 2, max: 4}
+  - {name: gpu, gpu: true, spot: true, work_is_saved: true, min: 0, max: 1}
+teardown:
+  - eksctl delete cluster --name pet-ai --region us-east-1 --wait
+turn_off_by: the end of the lab, with an alarm on my phone

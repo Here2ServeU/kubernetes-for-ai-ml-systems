@@ -1,0 +1,18 @@
+# A small Pod that opens the models folder and leaves a note there.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: model-reader
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: reader
+      image: ai-api:1.0
+      command: ["python", "-c", "import os, time; print('files:', os.listdir('/models'), flush=True); time.sleep(3600)"]
+      volumeMounts:
+        - name: models
+          mountPath: /models
+  volumes:
+    - name: models
+      persistentVolumeClaim:
+        claimName: model-files
