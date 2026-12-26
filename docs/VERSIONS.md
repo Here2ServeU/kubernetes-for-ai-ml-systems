@@ -10,5 +10,5 @@
 | `actions/checkout` | v4.2.2, pinned to a commit | Used by the automatic check on GitHub |
 | `actions/setup-python` | v5.6.0, pinned to a commit | Used by the automatic check on GitHub |
 
-**Cloud commands** in Lesson 2.1 were written for `eksctl`, `az` and `gcloud`. Tools change, so check the provider's own page
+**Cloud commands** in Lesson 3 were written for `eksctl`, `az` and `gcloud`. Tools change, so check the provider's own page
 before you run one.

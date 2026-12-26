@@ -1,32 +1,29 @@
-# Lesson 2.1: In the Cloud: EKS, AKS & GKE
+# Lesson 3: In the Cloud: EKS, AKS & GKE
 
-**Stage 2: Rent It, Then Package It** · 25 minutes · free, on your own computer
+25 minutes · free, on your own computer
 
 > **Core idea:** Rent the building. You still pay for every room.
 
+**Before you start:** look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
 **Remember this?** Does cordon remove running Pods? *(No. It only stops new ones.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
 A team books a GPU room for one test. The test ends in an hour. The room stays booked all month because nobody
 checked out.
 
-## The three steps
+**Your station:** the third one. You **rent the building**, and plan the checkout.
 
-| Step | What you do |
-|---|---|
-| **1.** | Compare what each provider manages |
-| **2.** | Choose the machines |
-| **3.** | Plan the checkout first |
+```text
+run the rooms -> own the building -> [RENT THE BUILDING] -> pack the recipe -> check, scale, undo
+```
 
-## New words
+**Three steps today:**
 
-| Word | Plain words |
-|---|---|
-| **Control plane** | The manager's office |
-| **Node pool** | A group of similar machines |
-| **Spot machine** | Cheaper, but it can be taken back |
-| **Dry run** | A practice run that changes nothing |
+1. Compare what each provider manages
+2. Choose the machines
+3. Plan the checkout first
 
 ## Your 25 minutes
 
@@ -52,13 +49,25 @@ decides where things go.
 
 You stopped fixing the heat. You still pay for every room.
 
+## New words
+
+| Word | Plain words |
+|---|---|
+| **Control plane** | The manager's office |
+| **Node pool** | A group of similar machines |
+| **Spot machine** | Cheaper, but it can be taken back |
+
+One more, for later in this lesson: **Dry run**: a practice run that changes nothing.
+
 ## 2. Three Services Side by Side (5 min)
 
-Three clouds, three names, one idea. Your Deployment from Lesson 1.1 runs on all of them.
+Three clouds, three names, one idea. Your Deployment from Lesson 1 runs on all of them.
+
+**Guess first:** which cloud needs the most teardown steps?
 
 <!-- run -->
 ```bash
-python stage-2/lesson-2-1/demo/compare.py
+python lesson-03-in-the-cloud-eks-aks-gke/demo/compare.py
 ```
 
 **You should see:**
@@ -69,7 +78,7 @@ Azure         AKS  tool: az      teardown steps: 2
 Google Cloud  GKE  tool: gcloud  teardown steps: 1
 ```
 
-Open the three files in `stage-2/lesson-2-1/demo/plans`. Each has the same parts: the create command, the machines and the
+Open the three files in `lesson-03-in-the-cloud-eks-aks-gke/demo/plans`. Each has the same parts: the create command, the machines and the
 teardown. Look for one difference: Azure keeps everything in a **resource group**, so its plan has a second thing to delete.
 
 **Which one should you pick?** Usually the cloud your team already uses. The people and the data are already there.
@@ -82,9 +91,11 @@ A **node pool** is a group of similar machines. Keep at least two: one for the a
 
 A **spot machine** is spare room at a lower price. The catch: the provider can take it back, with very little warning.
 
+**Guess first:** the machine disappears after 50 minutes. How much work is lost with no saves?
+
 <!-- run -->
 ```bash
-python stage-2/lesson-2-1/demo/spot.py
+python lesson-03-in-the-cloud-eks-aks-gke/demo/spot.py
 ```
 
 **You should see:**
@@ -110,7 +121,7 @@ A plan with no checkout is the most expensive kind.
 
 <!-- run -->
 ```bash
-python stage-2/lesson-2-1/demo/dry_run.py stage-2/lesson-2-1/demo/plans/aws.yaml
+python lesson-03-in-the-cloud-eks-aks-gke/demo/dry_run.py lesson-03-in-the-cloud-eks-aks-gke/demo/plans/aws.yaml
 ```
 
 **You should see:**
@@ -123,7 +134,7 @@ then remove:   eksctl delete cluster --name pet-ai --region us-east-1 --wait
 dry run only. Nothing was created, and nothing was charged.
 ```
 
-2. Open `stage-2/lesson-2-1/demo/plans/aws.yaml`. Delete the line under `teardown:`. Save, and run it again.
+2. Open `lesson-03-in-the-cloud-eks-aks-gke/demo/plans/aws.yaml`. Delete the line under `teardown:`. Save, and run it again.
 
 **You should see:**
 
@@ -144,7 +155,7 @@ Copy the half-done file:
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
-| `cp stage-2/lesson-2-1/practice/cluster-plan.yaml my-work/` | `Copy-Item stage-2/lesson-2-1/practice/cluster-plan.yaml my-work/` |
+| `cp lesson-03-in-the-cloud-eks-aks-gke/practice/cluster-plan.yaml my-work/` | `Copy-Item lesson-03-in-the-cloud-eks-aks-gke/practice/cluster-plan.yaml my-work/` |
 
 Open `my-work/cluster-plan.yaml`, and fill every `____`:
 
@@ -157,21 +168,21 @@ Open `my-work/cluster-plan.yaml`, and fill every `____`:
 Then do the dry run on your own plan:
 
 ```bash
-python stage-2/lesson-2-1/demo/dry_run.py my-work/cluster-plan.yaml
+python lesson-03-in-the-cloud-eks-aks-gke/demo/dry_run.py my-work/cluster-plan.yaml
 ```
 
 **You should see:** what it would create, and what it would remove.
 
 ## Checkpoint
 
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=2.1` | `python course.py my-check 2.1` |
+| `python course.py my-check 3` | `make my-check LESSON=3` |
 
 **You should see:**
 
 ```text
-Lesson 2.1 - In the Cloud: EKS, AKS & GKE
+Lesson 3 - In the Cloud: EKS, AKS & GKE
   Score: 3 / 3
 ```
 
@@ -181,12 +192,12 @@ The checker looks at two things most people forget: the teardown, and a GPU pool
 
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| "min and max should be whole numbers" | Type them without quotes, like `min: 0` |
-| "The create command should use the cluster's name" | Use the same name in `cluster`, `create` and `teardown` |
-| "can't be read near line" | Keep the space after each colon, and the dash before the teardown command |
-| "Use one cloud and its own tool" | AWS uses `eksctl`, Azure uses `az`, and Google Cloud uses `gcloud` |
+| You see | What it means | Do this |
+|---|---|---|
+| "min and max should be whole numbers" | The checker found text, not a number | Type them without quotes, like `min: 0` |
+| "The create command should use the cluster's name" | The names don't match | Use the same name in `cluster`, `create` and `teardown` |
+| "can't be read near line" | A line is out of place in the file | Keep the space after each colon, and the dash before the teardown command |
+| "Use one cloud and its own tool" | The tool belongs to another cloud | AWS uses `eksctl`, Azure uses `az`, and Google Cloud uses `gcloud` |
 
 ## Self-check
 
@@ -208,7 +219,7 @@ Plan a hotel trip together. Write down the checkout time first.
 
 **You can compare three clouds.** Next: stop copying files.
 
-Go to **[Lesson 2.2: Packages: Plain YAML vs. Helm](../../stage-2/lesson-2-2/README.md)**.
+Go to **[Lesson 4: Packages: Plain YAML vs. Helm](../lesson-04-packages-yaml-vs-helm/README.md)**.
 
 ---
 

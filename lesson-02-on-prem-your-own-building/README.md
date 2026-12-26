@@ -1,31 +1,28 @@
-# Lesson 1.2: On-Prem: Your Own Building
+# Lesson 2: On-Prem: Your Own Building
 
-**Stage 1: Run It on Your Own Machine** · 20 minutes · free, on your own computer
+20 minutes · free, on your own computer
 
 > **Core idea:** Own the building, own the repairs.
 
+**Before you start:** look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
 **Remember this?** Who replaces a deleted Pod? *(The Deployment, through its ReplicaSet.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
 When you rent, you call someone to fix the heat. Once you own the building, that call comes to you.
 
-## The three steps
+**Your station:** the second one. You **own the building**.
 
-| Step | What you do |
-|---|---|
-| **1. Pick the build** | Kubeadm or k3s |
-| **2. Add storage** | Keep model files close |
-| **3. Open the door** | MetalLB |
+```text
+run the rooms -> [OWN THE BUILDING] -> rent the building -> pack the recipe -> check, scale, undo
+```
 
-## New words
+**Three steps today:**
 
-| Word | Plain words |
-|---|---|
-| **Node** | One machine in the cluster |
-| **PersistentVolume** | Storage that outlives a Pod |
-| **Claim** | A request for storage |
-| **Cordon** | Stop new Pods from landing on a node |
+1. **Pick the build:** kubeadm or k3s
+2. **Add storage:** keep model files close
+3. **Open the door:** MetalLB
 
 ## Your 20 minutes
 
@@ -49,9 +46,11 @@ When you rent, you call someone to fix the heat. Once you own the building, that
 | **Good for** | Teams that want full control | Small machines, shops, home labs |
 | **You must** | Choose and care for more parts | Accept the parts it picked for you |
 
+**Guess first:** which one fits a mini computer in a shop?
+
 <!-- run -->
 ```bash
-python stage-1/lesson-1-2/demo/pick_a_build.py
+python lesson-02-on-prem-your-own-building/demo/pick_a_build.py
 ```
 
 **You should see:**
@@ -62,6 +61,16 @@ ten servers in a data center: kubeadm
 ```
 
 Either way, **you** now do the repairs: updates, backups, broken disks and the 2 a.m. call.
+
+## New words
+
+| Word | Plain words |
+|---|---|
+| **Node** | One machine in the cluster |
+| **PersistentVolume** | Storage that outlives a Pod |
+| **Claim** | A request for storage |
+
+One more, for later in this lesson: **Cordon**: stop new Pods from landing on a node.
 
 ## 2. Storage That Stays (4 min)
 
@@ -74,9 +83,11 @@ So we split it in two:
 
 Kubernetes matches them, like a key and a lock:
 
+**Guess first:** which of the three claims gets its storage?
+
 <!-- run -->
 ```bash
-python stage-1/lesson-1-2/demo/match_claim.py
+python lesson-02-on-prem-your-own-building/demo/match_claim.py
 ```
 
 **You should see:**
@@ -94,7 +105,7 @@ The class, the size and the mode must all fit. If they do, the claim says **Boun
 In a cloud, asking for a public address just works. On your own network, nobody is there to hand one out. **MetalLB** does that
 job. You give it a short list of free addresses, and it gives one to each Service that asks.
 
-Open `stage-1/lesson-1-2/demo/metallb-example.yaml` and read it. Can you find the list of addresses?
+Open `lesson-02-on-prem-your-own-building/demo/metallb-example.yaml` and read it. Can you find the list of addresses?
 
 Use only addresses that your network team says are free. Two machines with one address is a bad day.
 
@@ -154,7 +165,7 @@ kubectl scale deployment/ai-api --replicas=2
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
-| `cp stage-1/lesson-1-2/practice/claim.yaml stage-1/lesson-1-2/practice/volume.yaml my-work/` | `Copy-Item stage-1/lesson-1-2/practice/claim.yaml,stage-1/lesson-1-2/practice/volume.yaml my-work/` |
+| `cp lesson-02-on-prem-your-own-building/practice/claim.yaml lesson-02-on-prem-your-own-building/practice/volume.yaml my-work/` | `Copy-Item lesson-02-on-prem-your-own-building/practice/claim.yaml,lesson-02-on-prem-your-own-building/practice/volume.yaml my-work/` |
 
 Fill the three gaps marked `____`:
 
@@ -170,7 +181,7 @@ kubectl get pvc
 **You should see:** `model-files` says `Bound`. Now let a Pod use it:
 
 ```bash
-kubectl apply -f stage-1/lesson-1-2/demo/reader-pod.yaml
+kubectl apply -f lesson-02-on-prem-your-own-building/demo/reader-pod.yaml
 kubectl logs model-reader
 ```
 
@@ -178,14 +189,14 @@ kubectl logs model-reader
 
 ## Checkpoint
 
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=1.2` | `python course.py my-check 1.2` |
+| `python course.py my-check 2` | `make my-check LESSON=2` |
 
 **You should see:**
 
 ```text
-Lesson 1.2 - On-Prem: Your Own Building
+Lesson 2 - On-Prem: Your Own Building
   Score: 3 / 3
 ```
 
@@ -193,12 +204,12 @@ If something is off, it gives you a hint. It never shows the answer.
 
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| The claim stays `Pending` | Run `kubectl describe pvc model-files`, and read the last lines |
-| `nodes "t2s-worker" not found` | Run `kubectl get nodes`, and use the name you see |
-| `spec is immutable` | Delete the claim, then apply it again |
-| `logs` says the container is waiting | Give it a few seconds, then ask again |
+| You see | What it means | Do this |
+|---|---|---|
+| The claim stays `Pending` | No storage matches the request | Run `kubectl describe pvc model-files`, and read the last lines |
+| `nodes "t2s-worker" not found` | Your machine has another name | Run `kubectl get nodes`, and use the name you see |
+| `spec is immutable` | A claim can't be changed after it's made | Delete the claim, then apply it again |
+| `logs` says the container is waiting | The Pod hasn't started yet | Give it a few seconds, then ask again |
 
 ## Self-check
 
@@ -220,7 +231,7 @@ Compare renting and owning a home. Who fixes the heat? Then say which one is on-
 
 **You know what owning takes.** Next: rent the building instead.
 
-Go to **[Lesson 2.1: In the Cloud: EKS, AKS & GKE](../../stage-2/lesson-2-1/README.md)**.
+Go to **[Lesson 3: In the Cloud: EKS, AKS & GKE](../lesson-03-in-the-cloud-eks-aks-gke/README.md)**.
 
 ---
 

@@ -1,4 +1,4 @@
-# Pick one cloud: AWS, Azure or Google Cloud. The three plans in stage-2/lesson-2-1/demo/plans show the commands.
+# Pick one cloud: AWS, Azure or Google Cloud. The three plans in lesson-03-in-the-cloud-eks-aks-gke/demo/plans show the commands.
 cloud: AWS
 cluster: shelter-ai
 create: eksctl create cluster --name shelter-ai --region us-east-1 --nodes 2

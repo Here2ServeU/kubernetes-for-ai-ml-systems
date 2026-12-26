@@ -3,7 +3,7 @@ from pathlib import Path
 
 import yaml
 
-folder = Path("stage-2/lesson-2-2/demo/copies")
+folder = Path("lesson-04-packages-yaml-vs-helm/demo/copies")
 copies = {name: yaml.safe_load((folder / f"{name}.yaml").read_text(encoding="utf-8")) for name in ("dev", "staging", "production")}
 for setting in copies["dev"]:
     values = [str(copy[setting]) for copy in copies.values()]

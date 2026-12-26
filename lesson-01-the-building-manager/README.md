@@ -1,33 +1,30 @@
-# Lesson 1.1: The Building Manager
+# Lesson 1: The Building Manager
 
-**Stage 1: Run It on Your Own Machine** · 25 minutes · free, on your own computer
+25 minutes · free, on your own computer
 
 > **Core idea:** Say what you want. The manager keeps it that way.
 
+**Before you start:** finish [START-HERE.md](../START-HERE.md). Open the course in VS Code, then open its terminal.
+In the terminal, look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
 **Remember this?** What does a container hold? *(Your app, and everything it needs to run.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
 One container runs your AI app. At 2 a.m. it crashes, and nobody is awake. A building manager on night duty
 would have fixed it before anyone noticed.
 
-## The three steps
+**Your station:** the first one. You **run the rooms**.
 
-| Step | What you do |
-|---|---|
-| **1. Pod** | The room where your app lives |
-| **2. Deployment** | How many rooms, and what is in them |
-| **3. Service** | The front desk with one steady address |
+```text
+[RUN THE ROOMS] -> own the building -> rent the building -> pack the recipe -> check, scale, undo
+```
 
-## New words
+**Three steps today:**
 
-| Word | Plain words |
-|---|---|
-| **Cluster** | Machines that work as one |
-| **Pod** | The smallest thing Kubernetes runs |
-| **Deployment** | Keeps the right number of Pods |
-| **Service** | One address for many Pods |
-| **kind** | Runs a practice cluster in Docker |
+1. **Pod:** the room where your app lives
+2. **Deployment:** how many rooms, and what is in them
+3. **Service:** the front desk with one steady address
 
 ## Your 25 minutes
 
@@ -51,9 +48,11 @@ Docker runs your container. But Docker alone won't help you when:
 
 You need someone on night duty. Here's what that person does, over and over:
 
+**Guess first:** one room disappears. Who notices, and what happens next?
+
 <!-- run -->
 ```bash
-python stage-1/lesson-1-1/demo/manager.py
+python lesson-01-the-building-manager/demo/manager.py
 ```
 
 **You should see:**
@@ -67,6 +66,16 @@ rooms now: pod-b, pod-c
 ```
 
 **Say what you want. The manager keeps it that way.** That loop is the heart of Kubernetes.
+
+## New words
+
+| Word | Plain words |
+|---|---|
+| **Cluster** | Machines that work as one |
+| **Pod** | The smallest thing Kubernetes runs |
+| **Deployment** | Keeps the right number of Pods |
+
+Two more, for later in this lesson: **Service**: one address for many Pods. **kind**: runs a practice cluster in Docker.
 
 ## 2. Pods and Deployments (5 min)
 
@@ -103,9 +112,11 @@ Spaces matter in YAML. Things that belong together line up, two spaces deeper th
 Pods come and go, and each one gets a new address. So visitors never talk to a Pod directly. They go to the front desk, the
 **Service**. It finds the right Pods by their **label**:
 
+**Guess first:** three Pods are running. How many get visitors?
+
 <!-- run -->
 ```bash
-python stage-1/lesson-1-1/demo/front_desk.py
+python lesson-01-the-building-manager/demo/front_desk.py
 ```
 
 **You should see:**
@@ -150,7 +161,7 @@ You deleted it. It came back by itself. You removed a room, but the blueprint st
 
 Misspell the label, and the front desk finds nobody.
 
-1. Open `stage-1/lesson-1-1/demo/front_desk.py`. Change `"ai-api"` in the `WANTED` line to `"ai-apo"`. Save, and run it.
+1. Open `lesson-01-the-building-manager/demo/front_desk.py`. Change `"ai-api"` in the `WANTED` line to `"ai-apo"`. Save, and run it.
 
 **You should see:**
 
@@ -171,7 +182,7 @@ Copy the two half-done files:
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
-| `cp stage-1/lesson-1-1/practice/deployment.yaml stage-1/lesson-1-1/practice/service.yaml my-work/` | `Copy-Item stage-1/lesson-1-1/practice/deployment.yaml,stage-1/lesson-1-1/practice/service.yaml my-work/` |
+| `cp lesson-01-the-building-manager/practice/deployment.yaml lesson-01-the-building-manager/practice/service.yaml my-work/` | `Copy-Item lesson-01-the-building-manager/practice/deployment.yaml,lesson-01-the-building-manager/practice/service.yaml my-work/` |
 
 Fill the four gaps marked `____`. Two are in each file:
 
@@ -199,14 +210,14 @@ Now go back to section 4, and delete a Pod.
 
 ## Checkpoint
 
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=1.1` | `python course.py my-check 1.1` |
+| `python course.py my-check 1` | `make my-check LESSON=1` |
 
 **You should see:**
 
 ```text
-Lesson 1.1 - The Building Manager
+Lesson 1 - The Building Manager
   Score: 3 / 3
 ```
 
@@ -216,12 +227,12 @@ This reads your two files, so it works even when the cluster is off.
 
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| `ImagePullBackOff` or `ErrImagePull` | Run `kind load docker-image ai-api:1.0 --name t2s` again |
-| `The connection to the server was refused` | Docker isn't running, or there's no cluster. Run `kind get clusters` |
-| `error converting YAML to JSON` | The spacing is off, or a `____` is still there. The message names the line |
-| `node(s) already exist for a cluster` | You already have it. Skip that step |
+| You see | What it means | Do this |
+|---|---|---|
+| `ImagePullBackOff` or `ErrImagePull` | The cluster doesn't have your image | Run `kind load docker-image ai-api:1.0 --name t2s` again |
+| `The connection to the server was refused` | kubectl can't reach a cluster | Docker isn't running, or there's no cluster. Run `kind get clusters` |
+| `error converting YAML to JSON` | The file isn't valid YAML | The spacing is off, or a `____` is still there. The message names the line |
+| `node(s) already exist for a cluster` | A cluster with this name is already running | You already have it. Skip that step |
 
 ## Self-check
 
@@ -243,7 +254,7 @@ Be the building manager. Hold up two fingers for "two rooms", and let your frien
 
 **You saw self-healing.** Next: own the whole building.
 
-Go to **[Lesson 1.2: On-Prem: Your Own Building](../../stage-1/lesson-1-2/README.md)**.
+Go to **[Lesson 2: On-Prem: Your Own Building](../lesson-02-on-prem-your-own-building/README.md)**.
 
 ---
 
