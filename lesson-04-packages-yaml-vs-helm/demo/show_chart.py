@@ -1,7 +1,7 @@
 """Fill in a chart's blanks and print the result, without a cluster. It's like a small `helm template`.
 
-  python stage-2/lesson-2-2/demo/show_chart.py my-work/ai-api
-  python stage-2/lesson-2-2/demo/show_chart.py my-work/ai-api my-work/ai-api/values-prod.yaml
+  python lesson-04-packages-yaml-vs-helm/demo/show_chart.py my-work/ai-api
+  python lesson-04-packages-yaml-vs-helm/demo/show_chart.py my-work/ai-api my-work/ai-api/values-prod.yaml
 """
 import sys; sys.path.insert(0, ".")  # find the lab folder
 

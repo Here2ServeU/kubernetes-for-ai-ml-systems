@@ -134,11 +134,11 @@ def check_health(work):
 
 
 LESSONS = {
-    "1.1": ("The Building Manager", "run an AI service that heals itself", ["deployment.yaml", "service.yaml"], check_first),
-    "1.2": ("On-Prem: Your Own Building", "give an app storage that stays", ["volume.yaml", "claim.yaml"], check_storage),
-    "2.1": ("In the Cloud: EKS, AKS & GKE", "plan a cloud cluster and its teardown", ["cluster-plan.yaml"], check_plan),
-    "2.2": ("Packages: Plain YAML vs. Helm", "pack an app once, for every place it runs",
+    "1": ("The Building Manager", "run an AI service that heals itself", ["deployment.yaml", "service.yaml"], check_first),
+    "2": ("On-Prem: Your Own Building", "give an app storage that stays", ["volume.yaml", "claim.yaml"], check_storage),
+    "3": ("In the Cloud: EKS, AKS & GKE", "plan a cloud cluster and its teardown", ["cluster-plan.yaml"], check_plan),
+    "4": ("Packages: Plain YAML vs. Helm", "pack an app once, for every place it runs",
             ["ai-api/Chart.yaml", "ai-api/values.yaml", "ai-api/values-prod.yaml", "ai-api/templates/deployment.yaml",
              "ai-api/templates/service.yaml"], check_chart),
-    "3.1": ("Health, Scale & Rollback", "check health, scale and roll back", ["healthy.yaml", "autoscaler.yaml"], check_health),
+    "5": ("Health, Scale & Rollback", "check health, scale and roll back", ["healthy.yaml", "autoscaler.yaml"], check_health),
 }

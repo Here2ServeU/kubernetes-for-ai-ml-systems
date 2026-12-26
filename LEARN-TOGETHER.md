@@ -17,11 +17,11 @@ You don't need to know the topic to help someone learn it. You need to ask good 
 
 | Lesson | Ask |
 |:-:|---|
-| 1.1 | What breaks at home when nobody is awake to fix it? |
-| 1.2 | What changes when you own the building and not just rent a room? |
-| 2.1 | When did you pay for something you forgot to cancel? |
-| 2.2 | Have you ever kept three copies of one file? Which one was right? |
-| 3.1 | When were the lights on, but the place wasn't really open? |
+| 1 | What breaks at home when nobody is awake to fix it? |
+| 2 | What changes when you own the building and not just rent a room? |
+| 3 | When did you pay for something you forgot to cancel? |
+| 4 | Have you ever kept three copies of one file? Which one was right? |
+| 5 | When were the lights on, but the place wasn't really open? |
 
 ## The membership
 

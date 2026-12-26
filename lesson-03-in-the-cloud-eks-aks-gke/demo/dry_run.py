@@ -1,6 +1,6 @@
 """Read a cluster plan and say what would happen. It never calls a cloud.
 
-  python stage-2/lesson-2-1/demo/dry_run.py stage-2/lesson-2-1/demo/plans/aws.yaml
+  python lesson-03-in-the-cloud-eks-aks-gke/demo/dry_run.py lesson-03-in-the-cloud-eks-aks-gke/demo/plans/aws.yaml
 """
 import sys; sys.path.insert(0, ".")  # find the lab folder
 

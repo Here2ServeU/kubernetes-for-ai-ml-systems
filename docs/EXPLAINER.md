@@ -21,4 +21,4 @@ questions: "Are you alive?" and "Are you ready?"
 **Where the picture stops being true.** A manager fixes the same room. Kubernetes doesn't fix a broken Pod. It throws it away, and
 starts a fresh one with a new name and address.
 
-**Try this today.** Do [START-HERE.md](../START-HERE.md), then open Lesson 1.1.
+**Try this today.** Do [START-HERE.md](../START-HERE.md), then open [Lesson 1](../lesson-01-the-building-manager/README.md).

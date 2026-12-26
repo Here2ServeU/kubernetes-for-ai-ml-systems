@@ -1,32 +1,29 @@
-# Lesson 3.1: Health, Scale & Rollback
+# Lesson 5: Health, Scale & Rollback
 
-**Stage 3: Health, Scale & Rollback** · 25 minutes · free, on your own computer
+25 minutes · free, on your own computer
 
 > **Core idea:** Is it alive? Is it ready? Can we go back?
 
+**Before you start:** look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
 **Remember this?** How do you see past releases? *(`helm history`.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
 The restaurant lights are on, so guests walk in. The kitchen is not open yet, and everyone waits. An app can
 run and still not be ready.
 
-## The three steps
+**Your station:** the fifth one. You **check it, scale it and undo it**.
 
-| Step | What you do |
-|---|---|
-| **1. Check it** | Liveness and readiness |
-| **2. Scale it** | More Pods when it is busy |
-| **3. Undo it** | Go back to what worked |
+```text
+run the rooms -> own the building -> rent the building -> pack the recipe -> [CHECK, SCALE, UNDO]
+```
 
-## New words
+**Three steps today:**
 
-| Word | Plain words |
-|---|---|
-| **Liveness probe** | Asks if the app is stuck |
-| **Readiness probe** | Asks if it can take visitors |
-| **HPA** | Adds and removes Pods by load |
-| **Rolling update** | Swaps Pods a few at a time |
+1. **Check it:** liveness and readiness
+2. **Scale it:** more Pods when it is busy
+3. **Undo it:** go back to what worked
 
 ## Your 25 minutes
 
@@ -43,9 +40,11 @@ run and still not be ready.
 
 A big model may take minutes to load. All that time the app is running, but it can't answer. So Kubernetes asks two questions:
 
+**Guess first:** the app starts at second 0. When does it get its first visitor?
+
 <!-- run -->
 ```bash
-python stage-3/lesson-3-1/demo/alive_or_ready.py
+python lesson-05-health-scale-rollback/demo/alive_or_ready.py
 ```
 
 **You should see:**
@@ -65,13 +64,25 @@ second 6: alive yes, ready yes -> gets visitors
 **Don't mix them up.** If you use "is the model loaded?" as the liveness check, a slow model gets restarted before it ever
 finishes. Then it starts over. Forever.
 
+## New words
+
+| Word | Plain words |
+|---|---|
+| **Liveness probe** | Asks if the app is stuck |
+| **Readiness probe** | Asks if it can take visitors |
+| **HPA** | Adds and removes Pods by load |
+
+One more, for later in this lesson: **Rolling update**: swaps Pods a few at a time.
+
 ## 2. Scale With Traffic (4 min)
 
 The **HPA** adds Pods when it's busy, and removes them when it's quiet. The math is short:
 
+**Guess first:** 2 Pods are 90% busy. How many Pods should there be?
+
 <!-- run -->
 ```bash
-python stage-3/lesson-3-1/demo/scale_math.py
+python lesson-05-health-scale-rollback/demo/scale_math.py
 ```
 
 **You should see:**
@@ -136,7 +147,7 @@ Copy the two half-done files:
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
-| `cp stage-3/lesson-3-1/practice/autoscaler.yaml stage-3/lesson-3-1/practice/healthy.yaml my-work/` | `Copy-Item stage-3/lesson-3-1/practice/autoscaler.yaml,stage-3/lesson-3-1/practice/healthy.yaml my-work/` |
+| `cp lesson-05-health-scale-rollback/practice/autoscaler.yaml lesson-05-health-scale-rollback/practice/healthy.yaml my-work/` | `Copy-Item lesson-05-health-scale-rollback/practice/autoscaler.yaml,lesson-05-health-scale-rollback/practice/healthy.yaml my-work/` |
 
 Fill the five gaps marked `____`:
 
@@ -171,14 +182,14 @@ That setting is for practice clusters only. In PowerShell, run the second line i
 
 ## Checkpoint
 
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=3.1` | `python course.py my-check 3.1` |
+| `python course.py my-check 5` | `make my-check LESSON=5` |
 
 **You should see:**
 
 ```text
-Lesson 3.1 - Health, Scale & Rollback
+Lesson 5 - Health, Scale & Rollback
   Score: 3 / 3
 ```
 
@@ -196,12 +207,12 @@ Every line should say `[OK]`.
 
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| Pods restart again and again | The liveness check points at the "ready" page. Look at gap 2 |
-| `0/1` for a long time | Read `kubectl logs`. The model name may be wrong |
-| `kubectl get hpa` says `<unknown>` | You need the metrics server. See the optional step in the lab |
-| `no rollout history found` | There's nothing to undo yet. Make a change first |
+| You see | What it means | Do this |
+|---|---|---|
+| Pods restart again and again | Kubernetes thinks the app is stuck | The liveness check points at the "ready" page. Look at gap 2 |
+| `0/1` for a long time | The app runs, but it isn't ready | Read `kubectl logs`. The model name may be wrong |
+| `kubectl get hpa` says `<unknown>` | The autoscaler can't see how busy the Pods are | You need the metrics server. See the optional step in the lab |
+| `no rollout history found` | There's only one version so far | There's nothing to undo yet. Make a change first |
 
 ## Self-check
 
@@ -223,7 +234,7 @@ Tell the restaurant story. Lights on is alive. Kitchen open is ready.
 
 **You can run an AI service.** Next: MLOps, or the ARK Agent Platform.
 
-Bring your own project to the **[capstone](../../docs/CAPSTONE.md)**.
+Bring your own project to the **[capstone](../docs/CAPSTONE.md)**.
 
 ---
 

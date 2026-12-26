@@ -21,8 +21,8 @@ kind create cluster --name "$NAME" --config cluster/kind.yaml --wait 180s
 docker build -q -t ai-api:1.0 app
 kind load docker-image ai-api:1.0 --name "$NAME"
 
-say "Lesson 1.1: it came back"
-kubectl apply -f solutions/lesson-1-1/
+say "Lesson 1: it came back"
+kubectl apply -f solutions/lesson-01-the-building-manager/
 kubectl rollout status deployment/ai-api --timeout=120s
 first="$(kubectl get pods -l app=ai-api -o jsonpath='{.items[0].metadata.name}')"
 kubectl delete pod "$first"
@@ -35,25 +35,25 @@ answers ai-api | grep -q '"model": "pet-small"' || fail "the Service didn't answ
 kubectl patch service ai-api -p '{"spec":{"selector":{"app":"ai-apo"}}}'
 sleep 2
 [ -z "$(kubectl get endpointslices -l kubernetes.io/service-name=ai-api -o jsonpath='{.items[*].endpoints[*].addresses[0]}')" ] || fail "a misspelled label should find nobody"
-kubectl apply -f solutions/lesson-1-1/service.yaml
+kubectl apply -f solutions/lesson-01-the-building-manager/service.yaml
 
-say "Lesson 1.2: cordon, then storage"
+say "Lesson 2: cordon, then storage"
 kubectl cordon "$NAME-worker"
 kubectl scale deployment/ai-api --replicas=6
 kubectl rollout status deployment/ai-api --timeout=120s
 kubectl uncordon "$NAME-worker"
-sed 's/storageClassName: models/storageClassName: modles/' solutions/lesson-1-2/claim.yaml | kubectl apply -f -
-kubectl apply -f solutions/lesson-1-2/volume.yaml
+sed 's/storageClassName: models/storageClassName: modles/' solutions/lesson-02-on-prem-your-own-building/claim.yaml | kubectl apply -f -
+kubectl apply -f solutions/lesson-02-on-prem-your-own-building/volume.yaml
 sleep 5
 [ "$(kubectl get pvc model-files -o jsonpath='{.status.phase}')" = Pending ] || fail "a wrong class should stay Pending"
-kubectl delete -f solutions/lesson-1-2/claim.yaml
-kubectl apply -f solutions/lesson-1-2/claim.yaml
+kubectl delete -f solutions/lesson-02-on-prem-your-own-building/claim.yaml
+kubectl apply -f solutions/lesson-02-on-prem-your-own-building/claim.yaml
 kubectl wait --for=jsonpath='{.status.phase}'=Bound pvc/model-files --timeout=60s
-kubectl apply -f stage-1/lesson-1-2/demo/reader-pod.yaml
+kubectl apply -f lesson-02-on-prem-your-own-building/demo/reader-pod.yaml
 kubectl wait --for=condition=Ready pod/model-reader --timeout=60s
 
-say "Lesson 2.2: install, upgrade, undo"
-chart=solutions/lesson-2-2/ai-api
+say "Lesson 4: install, upgrade, undo"
+chart=solutions/lesson-04-packages-yaml-vs-helm/ai-api
 helm lint "$chart"
 helm install pets "$chart" --wait --timeout 120s
 helm upgrade pets "$chart" -f "$chart/values-prod.yaml" --wait --timeout 120s
@@ -64,8 +64,8 @@ helm rollback pets 1 --wait --timeout 120s
 helm history pets
 helm uninstall pets
 
-say "Lesson 3.1: a bad setting, and the way back"
-kubectl apply -f solutions/lesson-3-1/
+say "Lesson 5: a bad setting, and the way back"
+kubectl apply -f solutions/lesson-05-health-scale-rollback/
 kubectl rollout status deployment/ai-api --timeout=120s
 kubectl set env deployment/ai-api MODEL=pet-lrage
 if kubectl rollout status deployment/ai-api --timeout=25s; then fail "a bad model should never finish rolling out"; fi

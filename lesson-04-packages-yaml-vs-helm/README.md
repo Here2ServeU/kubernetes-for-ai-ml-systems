@@ -1,32 +1,29 @@
-# Lesson 2.2: Packages: Plain YAML vs. Helm
+# Lesson 4: Packages: Plain YAML vs. Helm
 
-**Stage 2: Rent It, Then Package It** · 25 minutes · free, on your own computer
+25 minutes · free, on your own computer
 
 > **Core idea:** One recipe, different serving sizes.
 
+**Before you start:** look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
 **Remember this?** What is still your job on a managed cluster? *(Your apps, access rules, node choices, and the bill.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
 You copy one settings file for dev, staging, and production. Someone fixes a bug in one copy. Three weeks
 later the other two break.
 
-## The three steps
+**Your station:** the fourth one. You **pack the recipe** once.
 
-| Step | What you do |
-|---|---|
-| **1. Template it** | Write it once, with blanks |
-| **2. Fill it** | Values.yaml |
-| **3. Version it** | Each release gets a number |
+```text
+run the rooms -> own the building -> rent the building -> [PACK THE RECIPE] -> check, scale, undo
+```
 
-## New words
+**Three steps today:**
 
-| Word | Plain words |
-|---|---|
-| **YAML** | A simple format for settings |
-| **Helm** | A package tool for Kubernetes |
-| **Chart** | A Helm package |
-| **Release** | One installed copy of a chart |
+1. **Template it:** write it once, with blanks
+2. **Fill it:** `values.yaml`
+3. **Version it:** each release gets a number
 
 ## Your 25 minutes
 
@@ -43,9 +40,11 @@ later the other two break.
 
 Three places need almost the same file, so someone copied it twice. Months later, nobody knows which differences are on purpose.
 
+**Guess first:** three copies of one file. How many lines still match?
+
 <!-- run -->
 ```bash
-python stage-2/lesson-2-2/demo/find_drift.py
+python lesson-04-packages-yaml-vs-helm/demo/find_drift.py
 ```
 
 **You should see:**
@@ -63,13 +62,25 @@ load_seconds  DIFFERENT  3 | 30 | 3
 
 That's **drift**. Copies slowly stop matching.
 
+## New words
+
+| Word | Plain words |
+|---|---|
+| **YAML** | A simple format for settings |
+| **Helm** | A package tool for Kubernetes |
+| **Chart** | A Helm package |
+
+One more, for later in this lesson: **Release**: one installed copy of a chart.
+
 ## 2. A Chart, Piece by Piece (5 min)
 
 **Helm** is a package tool for Kubernetes. You write the recipe once, with blanks. Then you fill the blanks for each place.
 
+**Guess first:** what changes between dev and production?
+
 <!-- run -->
 ```bash
-python stage-2/lesson-2-2/demo/one_blank.py
+python lesson-04-packages-yaml-vs-helm/demo/one_blank.py
 ```
 
 **You should see:**
@@ -129,7 +140,7 @@ Copy the half-done chart. It's a whole folder this time:
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
-| `cp -R stage-2/lesson-2-2/practice/. my-work/` | `Copy-Item -Recurse stage-2/lesson-2-2/practice/* my-work/` |
+| `cp -R lesson-04-packages-yaml-vs-helm/practice/. my-work/` | `Copy-Item -Recurse lesson-04-packages-yaml-vs-helm/practice/* my-work/` |
 
 Fill the five gaps marked `____`:
 
@@ -143,7 +154,7 @@ Look at the finished files before you install:
 helm template pets my-work/ai-api
 ```
 
-No Helm yet? `python stage-2/lesson-2-2/demo/show_chart.py my-work/ai-api` does the same for this small chart.
+No Helm yet? `python lesson-04-packages-yaml-vs-helm/demo/show_chart.py my-work/ai-api` does the same for this small chart.
 
 Now install it, upgrade it and undo it:
 
@@ -161,14 +172,14 @@ When you're done: `helm uninstall pets`
 
 ## Checkpoint
 
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=2.2` | `python course.py my-check 2.2` |
+| `python course.py my-check 4` | `make my-check LESSON=4` |
 
 **You should see:**
 
 ```text
-Lesson 2.2 - Packages: Plain YAML vs. Helm
+Lesson 4 - Packages: Plain YAML vs. Helm
   Score: 3 / 3
 ```
 
@@ -178,12 +189,12 @@ The checker fills in your chart with values you haven't seen, to make sure nothi
 
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| `nil pointer evaluating interface {}` | A blank asks for a value that isn't in `values.yaml`. Check the spelling, and `image.tag` |
-| `cannot re-use a name that is still in use` | It's already installed. Use `helm upgrade`, or `helm uninstall pets` first |
-| `chart.metadata.version is required` | Fill gap 1, with three numbers and dots |
-| `ImagePullBackOff` | The tag must match an image you loaded: `ai-api:1.0` |
+| You see | What it means | Do this |
+|---|---|---|
+| `nil pointer evaluating interface {}` | The chart asks for something that isn't there | A blank asks for a value that isn't in `values.yaml`. Check the spelling, and `image.tag` |
+| `cannot re-use a name that is still in use` | A release with that name exists | It's already installed. Use `helm upgrade`, or `helm uninstall pets` first |
+| `chart.metadata.version is required` | The chart has no version | Fill gap 1, with three numbers and dots |
+| `ImagePullBackOff` | The cluster can't find that image | The tag must match an image you loaded: `ai-api:1.0` |
 
 ## Self-check
 
@@ -205,7 +216,7 @@ Write a sandwich recipe with two blanks. Let your friend fill them in for one pe
 
 **You ship one package everywhere.** Next: break it on purpose.
 
-Go to **[Lesson 3.1: Health, Scale & Rollback](../../stage-3/lesson-3-1/README.md)**.
+Go to **[Lesson 5: Health, Scale & Rollback](../lesson-05-health-scale-rollback/README.md)**.
 
 ---
 
